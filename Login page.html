@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - University Voting System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --gray: #95a5a6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h1 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .auth-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .university-name {
+            text-align: center;
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .user-type-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .user-type-option {
+            flex: 1;
+            text-align: center;
+        }
+
+        .user-type-radio {
+            display: none;
+        }
+
+        .user-type-label {
+            display: block;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .user-type-radio:checked + .user-type-label {
+            border-color: var(--secondary);
+            background-color: #e8f4fd;
+            color: var(--secondary);
+        }
+
+        .user-type-label:hover {
+            border-color: var(--secondary);
+        }
+
+        .user-type-label i {
+            margin-right: 8px;
+        }
+
+        .alert {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">
+        <i class="fas fa-vote-yea"></i>
+        <span>University Voting System</span>
+    </div>
+    
+    <div class="university-name">University of Digital Democracy</div>
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>Sign In</h1>
+            <p>University Voting System</p>
+        </div>
+
+        <form method="POST" action="Dashboard.html">
+            <div class="form-group">
+                <div class="user-type-container">
+                    <div class="user-type-option">
+                        <input type="radio" id="student" name="user_type" value="student" class="user-type-radio" checked>
+                        <label for="student" class="user-type-label">
+                            <i class="fas fa-user-graduate"></i> Student
+                        </label>
+                    </div>
+                    <div class="user-type-option">
+                        <input type="radio" id="admin" name="user_type" value="admin" class="user-type-radio">
+                        <label for="admin" class="user-type-label">
+                            <i class="fas fa-user-shield"></i> Admin
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="username" class="form-label">
+                    <span id="username-label">Student ID:</span>
+                </label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="STU2024001" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Password:</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="*********" required>
+            </div>
+
+            <button type="submit" class="btn">SIGN IN</button>
+        </form>
+
+        <div class="auth-footer">
+            <p><a href="forgot_password.php">Forgot Password?</a></p>
+            <p>New Student? <a href="Register page.html">SIGN UP</a></p>
+        </div>
+    </div>
+
+    <script>
+         document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.location.href = 'dashboard.html';
+             });
+
+        // Update the label based on user type selection
+        document.querySelectorAll('input[name="user_type"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const label = document.getElementById('username-label');
+                const input = document.getElementById('username');
+                
+                if (this.value === 'admin') {
+                    label.textContent = 'Admin Username:';
+                    input.placeholder = 'admin123';
+                } else {
+                    label.textContent = 'Student ID:';
+                    input.placeholder = 'STU20001';
+                }
+            });
+        });
+
+        // Form submission handling
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const userType = document.querySelector('input[name="user_type"]:checked').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Basic validation
+            if (!username || !password) {
+                e.preventDefault();
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // For demo purposes only - in real application, this would be handled by PHP
+            if (userType === 'student') {
+                // Student validation would happen on server
+                console.log('Student login attempt');
+            } else {
+                // Admin validation would happen on server
+                console.log('Admin login attempt');
+            }
+        });
+    </script>
+</body>
+</html>

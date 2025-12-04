@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - University Voting System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --gray: #95a5a6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h1 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .form-control.error {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+        }
+
+        .form-control.success {
+            border-color: var(--success);
+            box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn:disabled {
+            background-color: var(--gray);
+            cursor: not-allowed;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .auth-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .university-name {
+            text-align: center;
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .password-strength {
+            height: 5px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 5px;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        .password-weak {
+            background-color: #e74c3c;
+            width: 25%;
+        }
+
+        .password-medium {
+            background-color: #f39c12;
+            width: 50%;
+        }
+
+        .password-strong {
+            background-color: #2ecc71;
+            width: 100%;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .terms label {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .terms a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: var(--accent);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: var(--success);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .validation-icon {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            display: none;
+        }
+
+        .validation-icon.success {
+            color: var(--success);
+        }
+
+        .validation-icon.error {
+            color: var(--accent);
+        }
+
+        .requirements-list {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 3px;
+        }
+
+        .requirement i {
+            font-size: 0.7rem;
+        }
+
+        .requirement.met {
+            color: var(--success);
+        }
+
+        .requirement.unmet {
+            color: var(--gray);
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">
+        <i class="fas fa-vote-yea"></i>
+        <span>University Voting System</span>
+    </div>
+    
+    <div class="university-name">University of Digital Democracy</div>
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>Create Account</h1>
+            <p>University Voting System</p>
+        </div>
+        <form id="registerForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName" class="form-label">First Name:</label>
+                    <input type="text" id="firstName" class="form-control" placeholder="John" required>
+                    <i class="fas fa-check validation-icon success" id="firstNameSuccess"></i>
+                    <i class="fas fa-times validation-icon error" id="firstNameError"></i>
+                    <div class="error-message" id="firstNameErrorMsg">First name is required</div>
+                </div>
+                <div class="form-group">
+                    <label for="lastName" class="form-label">Last Name:</label>
+                    <input type="text" id="lastName" class="form-control" placeholder="Doe" required>
+                    <i class="fas fa-check validation-icon success" id="lastNameSuccess"></i>
+                    <i class="fas fa-times validation-icon error" id="lastNameError"></i>
+                    <div class="error-message" id="lastNameErrorMsg">Last name is required</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="studentId" class="form-label">Student ID:</label>
+                <input type="text" id="studentId" class="form-control" placeholder="STU2024001" required>
+                <i class="fas fa-check validation-icon success" id="studentIdSuccess"></i>
+                <i class="fas fa-times validation-icon error" id="studentIdError"></i>
+                <div class="error-message" id="studentIdErrorMsg">Student ID must be in format: STU followed by 5 numbers (e.g., STU20001)</div>
+                <div class="success-message" id="studentIdSuccessMsg">Valid Student ID format</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email" class="form-label">University Email:</label>
+                <input type="email" id="email" class="form-control" placeholder="john.doe@university.edu" required>
+                <i class="fas fa-check validation-icon success" id="emailSuccess"></i>
+                <i class="fas fa-times validation-icon error" id="emailError"></i>
+                <div class="error-message" id="emailErrorMsg">Please enter a valid university email address</div>
+                <div class="success-message" id="emailSuccessMsg">Valid university email</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-label">Password:</label>
+                <input type="password" id="password" class="form-control" placeholder="*********" required>
+                <i class="fas fa-check validation-icon success" id="passwordSuccess"></i>
+                <i class="fas fa-times validation-icon error" id="passwordError"></i>
+                <div class="password-strength">
+                    <div class="password-strength-bar" id="passwordStrength"></div>
+                </div>
+                <div class="requirements-list" id="passwordRequirements">
+                    <div class="requirement unmet" id="reqLength">
+                        <i class="fas fa-circle"></i> At least 8 characters
+                    </div>
+                    <div class="requirement unmet" id="reqUpper">
+                        <i class="fas fa-circle"></i> One uppercase letter
+                    </div>
+                    <div class="requirement unmet" id="reqLower">
+                        <i class="fas fa-circle"></i> One lowercase letter
+                    </div>
+                    <div class="requirement unmet" id="reqNumber">
+                        <i class="fas fa-circle"></i> One number
+                    </div>
+                    <div class="requirement unmet" id="reqSpecial">
+                        <i class="fas fa-circle"></i> One special character
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirm Password:</label>
+                <input type="password" id="confirmPassword" class="form-control" placeholder="*********" required>
+                <i class="fas fa-check validation-icon success" id="confirmPasswordSuccess"></i>
+                <i class="fas fa-times validation-icon error" id="confirmPasswordError"></i>
+                <div class="error-message" id="confirmPasswordErrorMsg">Passwords do not match</div>
+                <div class="success-message" id="confirmPasswordSuccessMsg">Passwords match</div>
+            </div>
+            
+            <div class="terms">
+                <input type="checkbox" id="agreeTerms" required>
+                <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+            </div>
+            
+            <button type="submit" class="btn" id="submitBtn" disabled>Create Account</button>
+        </form>
+        <div class="auth-footer">
+            <p>Already have an account? <a href="Login page.html">SIGN IN</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Database simulation using localStorage
+        const USER_DB_KEY = 'university_voting_users';
+        
+        // Initialize user database if not exists
+        function initializeUserDatabase() {
+            if (!localStorage.getItem(USER_DB_KEY)) {
+                localStorage.setItem(USER_DB_KEY, JSON.stringify([]));
+            }
+        }
+        
+        // Check if username already exists
+        function isUsernameTaken(username) {
+            const users = JSON.parse(localStorage.getItem(USER_DB_KEY) || '[]');
+            return users.some(user => user.username === username);
+        }
+        
+        // Check if student ID already exists
+        function isStudentIdTaken(studentId) {
+            const users = JSON.parse(localStorage.getItem(USER_DB_KEY) || '[]');
+            return users.some(user => user.studentId === studentId);
+        }
+        
+        // Check if email already exists
+        function isEmailTaken(email) {
+            const users = JSON.parse(localStorage.getItem(USER_DB_KEY) || '[]');
+            return users.some(user => user.email === email);
+        }
+        
+        // Add user to database
+        function addUserToDatabase(userData) {
+            const users = JSON.parse(localStorage.getItem(USER_DB_KEY) || '[]');
+            users.push(userData);
+            localStorage.setItem(USER_DB_KEY, JSON.stringify(users));
+        }
+        
+        // Validation functions
+        function validateName(name) {
+            return name.length >= 2 && /^[a-zA-Z]+$/.test(name);
+        }
+        
+        function validateUsername(username) {
+            return username.length >= 3 && /^[a-zA-Z0-9_]+$/.test(username) && !isUsernameTaken(username);
+        }
+        
+        function validateStudentId(studentId) {
+            const pattern = /^STU\d{7}$/;
+            return pattern.test(studentId) && !isStudentIdTaken(studentId);
+        }
+        
+        function validateEmail(email) {
+            const pattern = /^[a-zA-Z0-9._%+-]+@university\.edu$/;
+            return pattern.test(email) && !isEmailTaken(email);
+        }
+        
+        function validatePassword(password) {
+            const hasMinLength = password.length >= 8;
+            const hasUpperCase = /[A-Z]/.test(password);
+            const hasLowerCase = /[a-z]/.test(password);
+            const hasNumbers = /\d/.test(password);
+            const hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+            
+            return {
+                isValid: hasMinLength && hasUpperCase && hasLowerCase && hasNumbers && hasSpecialChar,
+                requirements: {
+                    length: hasMinLength,
+                    upper: hasUpperCase,
+                    lower: hasLowerCase,
+                    number: hasNumbers,
+                    special: hasSpecialChar
+                }
+            };
+        }
+        
+        function validateConfirmPassword(password, confirmPassword) {
+            return password === confirmPassword && password.length > 0;
+        }
+        
+        // Update password strength indicator
+        function updatePasswordStrength(password) {
+            const strengthBar = document.getElementById('passwordStrength');
+            const validation = validatePassword(password);
+            const requirements = validation.requirements;
+            
+            // Reset classes
+            strengthBar.className = 'password-strength-bar';
+            
+            // Update requirement indicators
+            document.getElementById('reqLength').className = requirements.length ? 'requirement met' : 'requirement unmet';
+            document.getElementById('reqUpper').className = requirements.upper ? 'requirement met' : 'requirement unmet';
+            document.getElementById('reqLower').className = requirements.lower ? 'requirement met' : 'requirement unmet';
+            document.getElementById('reqNumber').className = requirements.number ? 'requirement met' : 'requirement unmet';
+            document.getElementById('reqSpecial').className = requirements.special ? 'requirement met' : 'requirement unmet';
+            
+            if (password.length === 0) {
+                strengthBar.style.width = '0%';
+                return;
+            }
+            
+            // Calculate strength
+            let strength = 0;
+            if (requirements.length) strength += 20;
+            if (requirements.upper) strength += 20;
+            if (requirements.lower) strength += 20;
+            if (requirements.number) strength += 20;
+            if (requirements.special) strength += 20;
+            
+            // Update strength bar
+            strengthBar.style.width = `${strength}%`;
+            
+            if (strength <= 40) {
+                strengthBar.classList.add('password-weak');
+            } else if (strength <= 80) {
+                strengthBar.classList.add('password-medium');
+            } else {
+                strengthBar.classList.add('password-strong');
+            }
+            
+            return validation.isValid;
+        }
+        
+        // Update validation UI
+        function updateValidationUI(fieldId, isValid, errorMessage = '', successMessage = '') {
+            const field = document.getElementById(fieldId);
+            const errorIcon = document.getElementById(`${fieldId}Error`);
+            const successIcon = document.getElementById(`${fieldId}Success`);
+            const errorMsg = document.getElementById(`${fieldId}ErrorMsg`);
+            const successMsg = document.getElementById(`${fieldId}SuccessMsg`);
+            
+            if (isValid) {
+                field.classList.remove('error');
+                field.classList.add('success');
+                errorIcon.style.display = 'none';
+                successIcon.style.display = 'block';
+                errorMsg.style.display = 'none';
+                if (successMsg) successMsg.style.display = 'block';
+            } else {
+                field.classList.remove('success');
+                field.classList.add('error');
+                errorIcon.style.display = 'block';
+                successIcon.style.display = 'none';
+                if (errorMessage) {
+                    errorMsg.textContent = errorMessage;
+                    errorMsg.style.display = 'block';
+                }
+                if (successMsg) successMsg.style.display = 'none';
+            }
+        }
+        
+        // Check if form is valid
+        function isFormValid() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const username = document.getElementById('username').value;
+            const studentId = document.getElementById('studentId').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+            
+            return validateName(firstName) && 
+                   validateName(lastName) && 
+                   validateUsername(username) && 
+                   validateStudentId(studentId) && 
+                   validateEmail(email) && 
+                   validatePassword(password).isValid && 
+                   validateConfirmPassword(password, confirmPassword) && 
+                   agreeTerms;
+        }
+        
+        // Update submit button state
+        function updateSubmitButton() {
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = !isFormValid();
+        }
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeUserDatabase();
+            
+            // Add event listeners for real-time validation
+            document.getElementById('firstName').addEventListener('input', function() {
+                const isValid = validateName(this.value);
+                updateValidationUI('firstName', isValid, 'First name must be at least 2 letters and contain only alphabets');
+                updateSubmitButton();
+            });
+            
+            document.getElementById('lastName').addEventListener('input', function() {
+                const isValid = validateName(this.value);
+                updateValidationUI('lastName', isValid, 'Last name must be at least 2 letters and contain only alphabets');
+                updateSubmitButton();
+            });
+            
+            document.getElementById('username').addEventListener('input', function() {
+                const isValid = validateUsername(this.value);
+                let errorMsg = 'Username must be at least 3 characters and contain only letters, numbers, and underscores';
+                if (isUsernameTaken(this.value)) {
+                    errorMsg = 'Username is already taken';
+                }
+                updateValidationUI('username', isValid, errorMsg, 'Username is available');
+                updateSubmitButton();
+            });
+            
+            document.getElementById('studentId').addEventListener('input', function() {
+                const isValid = validateStudentId(this.value);
+                let errorMsg = 'Student ID must be in format: STU followed by 7 numbers (e.g., STU2024001)';
+                if (isStudentIdTaken(this.value)) {
+                    errorMsg = 'Student ID is already registered';
+                }
+                updateValidationUI('studentId', isValid, errorMsg, 'Valid Student ID format');
+                updateSubmitButton();
+            });
+            
+            document.getElementById('email').addEventListener('input', function() {
+                const isValid = validateEmail(this.value);
+                let errorMsg = 'Please enter a valid university email address (must end with @university.edu)';
+                if (isEmailTaken(this.value)) {
+                    errorMsg = 'Email is already registered';
+                }
+                updateValidationUI('email', isValid, errorMsg, 'Valid university email');
+                updateSubmitButton();
+            });
+            
+            document.getElementById('password').addEventListener('input', function() {
+                const isValid = updatePasswordStrength(this.value);
+                updateValidationUI('password', isValid, 'Password does not meet all requirements');
+                updateSubmitButton();
+                
+                // Also validate confirm password when password changes
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const confirmValid = validateConfirmPassword(this.value, confirmPassword);
+                updateValidationUI('confirmPassword', confirmValid, 'Passwords do not match', 'Passwords match');
+                updateSubmitButton();
+            });
+            
+            document.getElementById('confirmPassword').addEventListener('input', function() {
+                const password = document.getElementById('password').value;
+                const isValid = validateConfirmPassword(password, this.value);
+                updateValidationUI('confirmPassword', isValid, 'Passwords do not match', 'Passwords match');
+                updateSubmitButton();
+            });
+            
+            document.getElementById('agreeTerms').addEventListener('change', function() {
+                updateSubmitButton();
+            });
+            
+            // Form submission
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!isFormValid()) {
+                    alert('Please fix all validation errors before submitting.');
+                    return;
+                }
+                
+                // Get form values
+                const userData = {
+                    id: Date.now(), // Simple ID generation
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    username: document.getElementById('username').value,
+                    studentId: document.getElementById('studentId').value,
+                    email: document.getElementById('email').value,
+                    password: document.getElementById('password').value, // In a real app, this would be hashed
+                    registrationDate: new Date().toISOString(),
+                    hasVoted: false
+                };
+                
+                // Add user to database
+                addUserToDatabase(userData);
+                
+                // Store current user session
+                localStorage.setItem('currentUser', JSON.stringify({
+                    firstName: userData.firstName,
+                    lastName: userData.lastName,
+                    email: userData.email,
+                    studentId: userData.studentId
+                }));
+                
+                alert('Registration successful! You can now login with your credentials.');
+                window.location.href = 'dashboard.html';
+            });
+        });
+    </script>
+</body>
+</html>
